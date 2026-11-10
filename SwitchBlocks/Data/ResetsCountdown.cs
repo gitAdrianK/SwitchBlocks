@@ -43,7 +43,16 @@ namespace SwitchBlocks.Data
 
             using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                var doc = XDocument.Load(fs);
+                XDocument doc;
+                try
+                {
+                    doc = XDocument.Load(fs);
+                }
+                catch
+                {
+                    return new ResetsCountdown();
+                }
+
                 var root = doc.Root;
                 if (root == null)
                 {

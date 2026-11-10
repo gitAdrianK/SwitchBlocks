@@ -42,7 +42,17 @@
 
             using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                var xels = XDocument.Load(fs).Root?.Element(ModConstants.SaveSeeds)?.Elements(ModConstants.SaveSeed);
+                XDocument doc;
+                try
+                {
+                    doc = XDocument.Load(fs);
+                }
+                catch
+                {
+                    return new DurationsCountdown();
+                }
+
+                var xels = doc.Root?.Element(ModConstants.SaveSeeds)?.Elements(ModConstants.SaveSeed);
                 if (xels == null)
                 {
                     return new DurationsCountdown();

@@ -43,7 +43,17 @@ namespace SwitchBlocks.Data
             {
                 using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
-                    return GetNewSeeds(XDocument.Load(fs).Root?.Element(ModConstants.SaveSeeds)
+                    XDocument doc;
+                    try
+                    {
+                        doc = XDocument.Load(fs);
+                    }
+                    catch
+                    {
+                        return new SeedsGroup();
+                    }
+
+                    return GetNewSeeds(doc.Root?.Element(ModConstants.SaveSeeds)
                         ?.Elements(ModConstants.SaveSeed));
                 }
             }
@@ -61,7 +71,17 @@ namespace SwitchBlocks.Data
 
             using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                return GetLegacySeeds(XDocument.Load(fs).Root?.Element(ModConstants.SaveSeed)?.Elements("item"));
+                XDocument doc;
+                try
+                {
+                    doc = XDocument.Load(fs);
+                }
+                catch
+                {
+                    return new SeedsGroup();
+                }
+
+                return GetLegacySeeds(doc.Root?.Element(ModConstants.SaveSeed)?.Elements("item"));
             }
         }
 
