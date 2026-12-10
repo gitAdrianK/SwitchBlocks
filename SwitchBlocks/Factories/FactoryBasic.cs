@@ -180,6 +180,8 @@ namespace SwitchBlocks.Factories
             if (LastUsedMapId != level.ID)
             {
                 SetupBasic.WindEnabled.Clear();
+                SetupBasic.SingleUseLevers.Clear();
+                SetupBasic.Resets.Clear();
                 LastUsedMapId = level.ID;
             }
 

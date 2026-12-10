@@ -32,6 +32,8 @@ namespace SwitchBlocks.Factories
             ModBlocks.AutoSandOff,
             ModBlocks.AutoSlopeOn,
             ModBlocks.AutoSlopeOff,
+            ModBlocks.AutoWarpOn,
+            ModBlocks.AutoWarpOff,
             ModBlocks.AutoReset,
             ModBlocks.AutoResetFull,
             ModBlocks.AutoResetSolid,
@@ -77,6 +79,18 @@ namespace SwitchBlocks.Factories
                     new BlockAutoSlopeOn(rect, Slopes.GetSlopeType(src, screen, x, y)),
                 [ModBlocks.AutoSlopeOff] = (rect, src, screen, x, y) =>
                     new BlockAutoSlopeOff(rect, Slopes.GetSlopeType(src, screen, x, y)),
+                [ModBlocks.AutoWarpOn] = (rect, src, screen, x, y) =>
+                {
+                    var b = new BlockAutoWarpOn(rect);
+                    SetupAuto.WarpOn[((screen + 1) * 10000) + (x * 100) + y] = b;
+                    return b;
+                },
+                [ModBlocks.AutoWarpOff] = (rect, src, screen, x, y) =>
+                {
+                    var b = new BlockAutoWarpOff(rect);
+                    SetupAuto.WarpOff[((screen + 1) * 10000) + (x * 100) + y] = b;
+                    return b;
+                },
                 [ModBlocks.AutoReset] = (rect, src, screen, x, y) => new BlockAutoReset(rect),
                 [ModBlocks.AutoResetFull] = (rect, src, screen, x, y) => new BlockAutoResetFull(rect),
                 [ModBlocks.AutoResetSolid] = (rect, src, screen, x, y) => new BlockAutoResetSolid(rect),
@@ -127,6 +141,9 @@ namespace SwitchBlocks.Factories
         {
             if (LastUsedMapId != level.ID)
             {
+                SetupAuto.ChangeDuration.Clear();
+                SetupAuto.WarpOn.Clear();
+                SetupAuto.WarpOff.Clear();
                 SetupAuto.WindEnabled.Clear();
                 LastUsedMapId = level.ID;
             }

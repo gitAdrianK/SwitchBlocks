@@ -47,6 +47,9 @@ namespace SwitchBlocks
         /// <summary>Durations prefix.</summary>
         public const string PrefixDurations = "durations_";
 
+        /// <summary>Warp prefix.</summary>
+        public const string PrefixWarp = "warp_";
+
         /// <summary>All saves file ending.</summary>
         public const string SuffixSav = ".sav";
 
@@ -136,6 +139,9 @@ namespace SwitchBlocks
 
         /// <summary>Cooldown name inside .sav files.</summary>
         public const string SaveCooldown = "_cooldownTick";
+
+        /// <summary>Warp name inside .sav files.</summary>
+        public const string SaveWarp = "_warp";
 
         /// <summary>Auto folder name.</summary>
         public const string Auto = "auto";

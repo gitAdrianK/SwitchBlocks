@@ -146,8 +146,10 @@ namespace SwitchBlocks.Factories
         {
             if (LastUsedMapId != level.ID)
             {
-                SetupCountdown.SingleUseLevers.Clear();
                 SetupCountdown.WindEnabled.Clear();
+                SetupCountdown.SingleUseLevers.Clear();
+                SetupCountdown.CustomDurationLevers.Clear();
+                SetupCountdown.Resets.Clear();
                 LastUsedMapId = level.ID;
             }
 

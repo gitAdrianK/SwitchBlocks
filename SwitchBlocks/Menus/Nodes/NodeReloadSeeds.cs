@@ -57,6 +57,23 @@
             {
                 seedsDuration.SaveToFile();
             }
+
+            foreach (var blocks in SetupAuto.WarpOn.Values)
+            {
+                blocks.Value = ModBlockPosition.NotAssigned;
+            }
+
+            foreach (var blocks in SetupAuto.WarpOff.Values)
+            {
+                blocks.Value = ModBlockPosition.NotAssigned;
+            }
+
+            var seedsWarp = WarpAuto.TryDeserialize(Path.Combine(directorySaves,
+                $"{ModConstants.PrefixWarp}{ModConstants.Auto}{ModConstants.SuffixSav}"));
+            if (SetupAuto.AssignByWarp(seedsWarp.SeedsDictionary))
+            {
+                seedsWarp.SaveToFile();
+            }
         }
 
         private void ReloadSeedsBasic(string directorySaves)

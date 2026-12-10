@@ -65,6 +65,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Behaviours\BehaviourAutoChangeDuration.cs"/>
+    <Compile Include="Behaviours\BehaviourAutoWarpOff.cs"/>
+    <Compile Include="Behaviours\BehaviourAutoWarpOn.cs"/>
     <Compile Include="Behaviours\BehaviourBasicReset.cs"/>
     <Compile Include="Behaviours\BehaviourBasicSingleUse.cs"/>
     <Compile Include="Behaviours\BehaviourCountdownCustomDuration.cs"/>
@@ -120,6 +122,8 @@
     <Compile Include="Blocks\BlockAutoSlopeOn.cs"/>
     <Compile Include="Blocks\BlockAutoSnowOff.cs"/>
     <Compile Include="Blocks\BlockAutoSnowOn.cs"/>
+    <Compile Include="Blocks\BlockAutoWarpOff.cs"/>
+    <Compile Include="Blocks\BlockAutoWarpOn.cs"/>
     <Compile Include="Blocks\BlockAutoWaterOff.cs"/>
     <Compile Include="Blocks\BlockAutoWaterOn.cs"/>
     <Compile Include="Blocks\BlockBasicConveyorOff.cs"/>
@@ -268,6 +272,7 @@
     <Compile Include="Blocks\ModBlockDuration.cs"/>
     <Compile Include="Blocks\ModBlockId.cs"/>
     <Compile Include="Blocks\ModBlockIds.cs"/>
+    <Compile Include="Blocks\ModBlockPosition.cs"/>
     <Compile Include="Blocks\ModSlope.cs"/>
     <Compile Include="Blocks\ModSlopeDuration.cs"/>
     <Compile Include="Blocks\ModSlopeId.cs"/>
@@ -279,6 +284,7 @@
     <Compile Include="Data\DurationsAuto.cs"/>
     <Compile Include="Data\DurationsCountdown.cs"/>
     <Compile Include="Data\ITouchedProvider.cs"/>
+    <Compile Include="Data\WarpAuto.cs"/>
     <Compile Include="Data\ResetsBasic.cs"/>
     <Compile Include="Data\ResetsCountdown.cs"/>
     <Compile Include="Data\ResetsSequence.cs"/>
@@ -318,6 +324,7 @@
     <Compile Include="Grouping\IdsSeedsDictionary.cs"/>
     <Compile Include="Grouping\IGroupable.cs"/>
     <Compile Include="Grouping\IdSeedsDictionary.cs"/>
+    <Compile Include="Grouping\WarpSeedsDictionary.cs"/>
     <Compile Include="Menus\MenuBindButton.cs"/>
     <Compile Include="Menus\MenuBindDefault.cs"/>
     <Compile Include="Menus\MenuBindDisplay.cs"/>

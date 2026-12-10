@@ -25,6 +25,14 @@ namespace SwitchBlocks.Setups
         public static Dictionary<int, IDuration> ChangeDuration { get; } =
             new Dictionary<int, IDuration>();
 
+        /// <summary>On Warp blocks.</summary>
+        public static Dictionary<int, IPosition> WarpOn { get; } =
+            new Dictionary<int, IPosition>();
+
+        /// <summary>Off Warp blocks.</summary>
+        public static Dictionary<int, IPosition> WarpOff { get; } =
+            new Dictionary<int, IPosition>();
+
         /// <summary>Screens that contain a wind enable block.</summary>
         public static HashSet<int> WindEnabled { get; } = new HashSet<int>();
 
@@ -49,6 +57,9 @@ namespace SwitchBlocks.Setups
 
             var seedsDuration = DurationsAuto.TryDeserialize();
             var hasChanged = AssignByDuration(seedsDuration.SeedsDictionary);
+
+            var seedsWarp = WarpAuto.TryDeserialize();
+            hasChanged |= AssignByWarp(seedsWarp.SeedsDictionary);
 
             var entityLogic = new EntityLogicAuto(settings);
             if (data.DurationOn > 0 || data.DurationOff > 0)
@@ -96,20 +107,35 @@ namespace SwitchBlocks.Setups
                     new BehaviourAutoChangeDuration(entityLogic));
             }
 
+            if (WarpOn.Count != 0)
+            {
+                _ = body.RegisterBlockBehaviour(typeof(BlockAutoWarpOn), new BehaviourAutoWarpOn());
+            }
+
+            if (WarpOff.Count != 0)
+            {
+                _ = body.RegisterBlockBehaviour(typeof(BlockAutoWarpOff), new BehaviourAutoWarpOff());
+            }
+
             if (ModDebug.IsDebug)
             {
                 var debugInstance = ModDebug.Instance;
                 debugInstance.EntityLogicAuto = entityLogic;
                 debugInstance.BehaviourAutoReset = behaviourReset;
 
-                if (hasChanged)
+                if (!hasChanged)
                 {
-                    seedsDuration.SaveToFile();
+                    return;
                 }
+
+                seedsDuration.SaveToFile();
+                seedsWarp.SaveToFile();
             }
             else
             {
                 ChangeDuration.Clear();
+                WarpOn.Clear();
+                WarpOff.Clear();
             }
         }
 
@@ -143,6 +169,24 @@ namespace SwitchBlocks.Setups
             }
 
             hasChanged |= Grouping.AssignDefaultToUnassigned(ChangeDuration, seedsDictionary);
+            return hasChanged;
+        }
+
+        /// <summary>
+        ///     Assigns warp positions to all warp blocks.
+        /// </summary>
+        /// <param name="seedsDictionary">Seeds to use for assignment.</param>
+        /// <returns><c>true</c> if the seeds file has changed, <c>false</c> otherwise.</returns>
+        public static bool AssignByWarp(WarpSeedsDictionary seedsDictionary)
+        {
+            var hasChanged = false;
+            if (seedsDictionary.Count != 0)
+            {
+                hasChanged |= Grouping.AssignFromSeed(seedsDictionary, WarpOn, WarpOff);
+            }
+
+            hasChanged |= Grouping.AssignDefaultToUnassigned(WarpOn, seedsDictionary);
+            hasChanged |= Grouping.AssignDefaultToUnassigned(WarpOff, seedsDictionary);
             return hasChanged;
         }
     }

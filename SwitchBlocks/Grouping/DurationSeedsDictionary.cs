@@ -24,7 +24,7 @@
         public KeyCollection Positions => this.Keys;
 
         /// <summary>
-        ///     Ids of all seeds.
+        ///     Durations of all seeds.
         /// </summary>
         public ValueCollection Durations => this.Values;
     }

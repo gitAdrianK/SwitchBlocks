@@ -19,7 +19,7 @@
         private DurationsCountdown() => this.SeedsDictionary = new DurationSeedsDictionary();
 
         /// <summary>
-        ///     Mapping of the blocks position and id.
+        ///     Mapping of the blocks position and duration.
         /// </summary>
         public DurationSeedsDictionary SeedsDictionary { get; private set; }
 

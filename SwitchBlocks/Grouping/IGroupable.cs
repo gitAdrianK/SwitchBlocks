@@ -2,6 +2,8 @@
 
 namespace SwitchBlocks.Grouping
 {
+    using Microsoft.Xna.Framework;
+
     /// <summary>
     ///     Interface indicating that the block can be grouped with other blocks.
     /// </summary>
@@ -43,6 +45,13 @@ namespace SwitchBlocks.Grouping
     ///     Marker interface for blocks groupable by a duration.
     /// </summary>
     public interface IDuration : IGroupable<int>
+    {
+    }
+
+    /// <summary>
+    ///     Marker interface for blocks groupable by a position.
+    /// </summary>
+    public interface IPosition : IGroupable<Vector2>
     {
     }
 }

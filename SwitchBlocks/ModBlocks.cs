@@ -23,9 +23,9 @@ namespace SwitchBlocks
             8_ = Threshold
 
             R: 238, G: 124, B:   _ = On
-            R: 238, G: 125, B:   _ = On, from other mod
+            R: 238, G: 125, B:   _ = On, from other mod/Other
             R:   _, G: 124, B: 238 = Off
-            R:   _, G: 125, B: 238 = Off, from other mod
+            R:   _, G: 125, B: 238 = Off, from other mod/Other
             R: 238, G:   _, B: 124 = Levers/Other
             R: 238, G:   _, B: 125 = More Levers/Other
 
@@ -75,6 +75,12 @@ namespace SwitchBlocks
 
         /// <summary><see cref="Color" /> that represents the <see cref="BlockAutoSlopeOff" />.</summary>
         public static readonly Color AutoSlopeOff = new Color(15, 124, 238);
+
+        /// <summary><see cref="Color" /> that represents the <see cref="BlockAutoWarpOn" /></summary>
+        public static readonly Color AutoWarpOn = new Color(238, 125, 10);
+
+        /// <summary><see cref="Color" /> that represents the <see cref="BlockAutoWarpOff" /></summary>
+        public static readonly Color AutoWarpOff = new Color(10, 125, 238);
 
         /// <summary>
         ///     <see cref="Color" /> that represents the <see cref="BlockAutoConveyorOn" />.
